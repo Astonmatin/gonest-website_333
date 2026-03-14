@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gonest - Features / How it Works</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,Arial,sans-serif;min-height:100vh;background:linear-gradient(120deg,#ffffff 0 58%,#eaf7ff 58% 82%,#fff8cf 82% 100%);color:#0f172a}
+    .container{max-width:1280px;margin:0 auto;padding:28px}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0 18px;gap:16px;flex-wrap:wrap}.logo{display:inline-flex;align-items:center}.logo img{height:52px;width:auto;display:block}.menu{display:flex;gap:12px;flex-wrap:wrap}.menu a{color:#334155;font-weight:700;text-decoration:none;padding:10px 14px;border-radius:999px}.menu a.active,.menu a:hover{background:white;border:1px solid #cbd5e1}
+    .hero{display:grid;grid-template-columns:1fr 1fr;align-items:start;min-height:calc(100vh - 90px);gap:24px;padding-top:6px}
+    h1{font-size:clamp(3rem,8vw,6.8rem);line-height:.9;letter-spacing:-.08em;max-width:650px}.blue{color:#0ea5e9}.yellow{color:#eab308}
+    .btns{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}.btn{padding:14px 22px;border-radius:16px;cursor:pointer;font-weight:800;border:none;transition:.25s ease;font-size:.98rem;text-decoration:none;display:inline-flex}.btn:hover{transform:translateY(-2px)}.solid{background:#0ea5e9;color:white}.ghost{background:white;border:1px solid #cbd5e1;color:#0f172a}
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-self:stretch}.card{background:rgba(255,255,255,.88);border:1px solid rgba(148,163,184,.22);border-radius:28px;padding:22px;box-shadow:0 18px 45px rgba(30,41,59,.08);backdrop-filter:blur(18px);position:relative;overflow:hidden}.card.large{grid-column:span 2;min-height:270px}
+    .badge{display:inline-flex;padding:8px 12px;border-radius:999px;font-size:.82rem;font-weight:800;background:#e0f2fe;color:#0284c7}.badge.sun{background:#fef3c7;color:#a16207}.card h3{margin-top:14px;font-size:1.45rem}.card p{margin-top:10px;color:#64748b;line-height:1.7}
+    .shape{position:absolute;border-radius:999px;filter:blur(40px);opacity:.55}.shape.a{width:140px;height:140px;background:#7dd3fc;right:-35px;top:-20px}.shape.b{width:120px;height:120px;background:#fde68a;left:-35px;bottom:-25px}.progress{margin-top:16px;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden}.fill{width:68%;height:100%;background:linear-gradient(90deg,#38bdf8,#facc15);transition:.4s ease}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.step{padding:14px;border-radius:18px;background:#f8fbff;border:1px solid #e2e8f0}.step b{display:block;margin-bottom:6px}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border-radius:10px;background:rgba(255,255,255,.7);border:1px solid #e2e8f0}
+    .hamburger span{display:block;width:22px;height:2px;background:#334155;border-radius:2px}
+    .mobile-menu{display:none;position:fixed;inset:0;background:rgba(255,255,255,.97);backdrop-filter:blur(24px);z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{text-decoration:none;font-size:1.4rem;font-weight:800;color:#0f172a;padding:12px 28px;border-radius:999px;border:1px solid #e2e8f0}
+    .mobile-menu a.active,.mobile-menu a:hover{background:white;border-color:#cbd5e1}
+    .mobile-menu .close-btn{position:absolute;top:22px;right:22px;font-size:1.6rem;cursor:pointer;background:none;border:none;color:#64748b}
+    @media(max-width:900px){.menu{display:none}.hamburger{display:flex}}
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;min-height:unset;gap:18px;padding-top:4px}
+      .cards{grid-template-columns:1fr 1fr}
+      .card.large{grid-column:span 2}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      h1{font-size:clamp(2rem,8vw,3rem)}
+      .container{padding:16px}
+    }
+    @media (max-width: 480px){
+      .hero{gap:14px}
+      .cards{grid-template-columns:1fr}
+      .card.large{grid-column:span 1}
+      .steps{grid-template-columns:1fr}
+      h1{font-size:clamp(1.7rem,7vw,2.4rem)}
+      .container{padding:12px}
+      .badge{font-size:.75rem;padding:6px 10px}
+      .card h3{font-size:1.15rem}
+      .step{padding:12px;border-radius:14px;font-size:.9rem}
+      .btns{gap:10px}
+      .btn{padding:11px 14px;font-size:.88rem}
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+    <a href="index.html">Home</a>
+    <a href="problem-solution.html">Problem &amp; Solution</a>
+    <a class="active" href="features.html">Features</a>
+    <a href="safety-benefits-contact.html">Contact</a>
+  </div>
+  <div class="container">
+    <nav>
+      <div class="logo"><img src="logo.png" alt="Gonest logo"></div>
+      <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="problem-solution.html">Problem &amp; Solution</a>
+        <a class="active" href="features.html">Features</a>
+        <a href="safety-benefits-contact.html">contact</a>
+      </div>
+      <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <h1><span class="blue">Smart</span> features for <span class="yellow">smart</span> travel</h1>
+        <div class="btns">
+          <a class="btn solid" href="safety-benefits-contact.html">ดูความปลอดภัย</a>
+          <a class="btn ghost" href="problem-solution.html">ย้อนกลับ</a>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="shape a"></div>
+          <span class="badge">Smart AI Matching</span>
+          <h3>จับคู่เส้นทางอัตโนมัติ</h3>
+          <p>ระบบช่วยวิเคราะห์เส้นทาง จุดรับ-ส่ง และเวลาที่ใกล้เคียง เพื่อแนะนำคู่ร่วมทางที่เหมาะสมมากขึ้น.</p>
+          <div class="progress"><div class="fill" data-width="88%"></div></div>
+        </div>
+
+        <div class="card">
+          <div class="shape b"></div>
+          <span class="badge sun">SOS แจ้งเตือน</span>
+          <h3>เพิ่มความมั่นใจระหว่างเดินทาง</h3>
+          <p>เมื่อเกิดเหตุฉุกเฉิน ผู้ใช้งานสามารถกด SOS เพื่อแจ้งเตือนและส่งข้อมูลสำคัญไปยังระบบได้อย่างรวดเร็ว.</p>
+          <div class="progress"><div class="fill" data-width="82%"></div></div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Rating &amp; Review</span>
+          <h3>รีวิวหลังการเดินทาง</h3>
+          <p>ทั้งผู้โดยสารและคนขับสามารถให้คะแนนและแสดงความคิดเห็น เพื่อสร้างความน่าเชื่อถือให้ชุมชนในแอป.</p>
+          <div class="progress"><div class="fill" data-width="79%"></div></div>
+        </div>
+
+        <div class="card">
+          <span class="badge sun">Verification</span>
+          <h3>ยืนยันตัวตนก่อนใช้งาน</h3>
+          <p>ผู้ใช้และคนขับสามารถผ่านขั้นตอนตรวจสอบข้อมูลสำคัญ เช่น บัญชีผู้ใช้ ข้อมูลรถ หรือช่องทางการชำระเงิน.</p>
+          <div class="progress"><div class="fill" data-width="91%"></div></div>
+        </div>
+
+        <div class="card large">
+          <span class="badge">How it Works</span>
+          <h3>ตัวอย่างลำดับการใช้งานใน 4 ขั้นตอน</h3>
+          <p>เริ่มจากการโพสต์หรือค้นหาเส้นทาง จากนั้นระบบจะช่วยจับคู่ ตรวจสอบความน่าเชื่อถือ และทำให้การเดินทางร่วมกันง่ายขึ้น.</p>
+          <div class="steps">
+            <div class="step"><b>1. Sign Up</b><span>เลือกบทบาท User หรือ Driver</span></div>
+            <div class="step"><b>2. Route Setup</b><span>โพสต์หรือค้นหาเส้นทางที่ต้องการ</span></div>
+            <div class="step"><b>3. Match &amp; Confirm</b><span>ระบบแนะนำคู่ร่วมทางที่เหมาะสม</span></div>
+            <div class="step"><b>4. Ride &amp; Review</b><span>เดินทาง ชำระเงิน และให้รีวิว</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.fill').forEach((bar, index) => {
+      setTimeout(() => { bar.style.width = bar.dataset.width || '70%'; }, 200 + index * 120);
+    });
+  </script>
+</body>
+</html>

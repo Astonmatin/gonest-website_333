@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gonest - Safety / Benefits / Contact</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,sans-serif;
+      background:#ffffff;
+      color:#0f172a;
+      overflow-x:hidden
+    }
+    .hero{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:40px 22px;
+      position:relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(125,211,252,.30), transparent 18%),
+        radial-gradient(circle at 80% 25%, rgba(253,224,71,.26), transparent 18%),
+        linear-gradient(180deg,#ffffff 0%,#f6fbff 100%)
+    }
+    .dot{
+      position:absolute;
+      border-radius:999px;
+      opacity:.55;
+      filter:blur(16px);
+      animation:float 5s ease-in-out infinite
+    }
+    .dot.a{
+      width:100px;
+      height:100px;
+      background:#7dd3fc;
+      top:80px;
+      left:80px
+    }
+    .dot.b{
+      width:80px;
+      height:80px;
+      background:#fde68a;
+      top:130px;
+      right:120px;
+      animation-delay:.8s
+    }
+    .dot.c{
+      width:120px;
+      height:120px;
+      background:#bae6fd;
+      bottom:100px;
+      right:90px;
+      animation-delay:1.4s
+    }
+    .panel{
+      width:min(1280px,calc(100vw - 40px));
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(226,232,240,.9);
+      backdrop-filter:blur(18px);
+      border-radius:34px;
+      padding:28px;
+      box-shadow:0 25px 60px rgba(15,23,42,.07)
+    }
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:26px
+    }
+    .logo{
+      display:inline-flex;
+      align-items:center
+    }
+    .logo img{
+      height:52px;
+      width:auto;
+      display:block
+    }
+    .menu{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap
+    }
+    .menu a{
+      padding:10px 14px;
+      border-radius:999px;
+      background:white;
+      border:1px solid #e2e8f0;
+      color:#475569;
+      font-weight:700;
+      text-decoration:none
+    }
+    .menu a.active,
+    .menu a:hover{
+      background:#e0f2fe;
+      color:#0284c7
+    }
+    .content{
+      text-align:center;
+      padding:30px 0 10px
+    }
+    .tag{
+      display:inline-block;
+      padding:9px 14px;
+      border-radius:999px;
+      background:#e0f2fe;
+      color:#0284c7;
+      font-weight:800;
+      margin-bottom:18px
+    }
+    .safety-heading{
+      font-size:clamp(2rem,4.5vw,3.6rem);
+      font-weight:900;
+      line-height:1.05;
+      letter-spacing:-.04em;
+      color:#0f172a;
+      margin:10px auto 18px;
+      max-width:980px
+    }
+    .safety-subtext{
+      max-width:980px;
+      margin:0 auto 22px;
+      font-size:1.05rem;
+      line-height:1.7;
+      color:#334155;
+      font-weight:600
+    }
+    h1{
+      font-size:clamp(2.6rem,6vw,5rem);
+      line-height:1.02;
+      letter-spacing:-.06em
+    }
+    .grad{
+      background:linear-gradient(90deg,#0ea5e9,#facc15);
+      -webkit-background-clip:text;
+      color:transparent
+    }
+    .members{
+      margin-top:34px;
+      text-align:left
+    }
+    .members h2{
+      font-size:1.3rem;
+      margin-bottom:14px
+    }
+    .member-list{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:14px;
+      align-items:stretch
+    }
+    .member{
+      background:#fff;
+      border:1px solid rgba(250,204,21,.28);
+      border-radius:22px;
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      min-width:0
+    }
+    .member-image{
+      width:100%;
+      aspect-ratio:1/1;
+      border-radius:18px;
+      object-fit:cover;
+      object-position:center 20%;
+      background:linear-gradient(135deg,#e0f2fe,#fff7cc);
+      border:1px dashed #cbd5e1
+    }
+    .member b{
+      display:block
+    }
+    .member span{
+      color:#64748b;
+      line-height:1.5
+    }
+    .footer-actions{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:26px
+    }
+    .footer-actions a{
+      text-decoration:none;
+      padding:14px 20px;
+      border-radius:16px;
+      font-weight:800
+    }
+    .primary{
+      background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+      color:white
+    }
+    .light{
+      background:white;
+      border:1px solid #cbd5e1;
+      color:#0f172a
+    }
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+    }
+    @media(max-width:1100px){
+      .member-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:700px){
+      .member-list{grid-template-columns:1fr}
+      .hero{padding:20px 14px}
+      .panel{padding:18px;border-radius:24px}
+      .top{margin-bottom:18px}
+      .logo img{height:38px}
+      .menu{display:none}
+      .safety-heading{font-size:clamp(1.5rem,6vw,2.4rem)}
+      .safety-subtext{font-size:.92rem}
+      h1{font-size:clamp(1.5rem,6vw,2.2rem)}
+      .content{padding:16px 0 6px}
+      .tag{font-size:.82rem;padding:7px 12px}
+      .members h2{font-size:1.1rem}
+      .footer-actions a{padding:12px 16px;font-size:.9rem;border-radius:14px}
+    }
+    @media(max-width:480px){
+      .panel{padding:14px;border-radius:20px}
+      .hero{padding:14px 10px}
+      .member{border-radius:16px;padding:12px}
+      .dot{display:none}
+    }
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border-radius:10px;background:rgba(255,255,255,.7);border:1px solid #e2e8f0}
+    .hamburger span{display:block;width:22px;height:2px;background:#334155;border-radius:2px}
+    .mobile-menu{display:none;position:fixed;inset:0;background:rgba(255,255,255,.97);backdrop-filter:blur(24px);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{text-decoration:none;font-size:1.4rem;font-weight:800;color:#0f172a;padding:12px 28px;border-radius:999px;border:1px solid #e2e8f0}
+    .mobile-menu a.active,.mobile-menu a:hover{background:#e0f2fe;border-color:#dbeafe;color:#0284c7}
+    .mobile-menu .close-btn{position:absolute;top:22px;right:22px;font-size:1.6rem;cursor:pointer;background:none;border:none;color:#64748b}
+    @media(max-width:700px){.hamburger{display:flex}}
+  </style>
+</head>
+<body>
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+    <a href="index.html">Home</a>
+    <a href="problem-solution.html">Problem &amp; Solution</a>
+    <a href="features.html">Features</a>
+    <a class="active" href="safety-benefits-contact.html">Safety</a>
+  </div>
+  <section class="hero">
+    <div class="dot a"></div>
+    <div class="dot b"></div>
+    <div class="dot c"></div>
+
+    <div class="panel">
+      <div class="top">
+        <div class="logo">
+          <img src="logo.png" alt="Gonest logo">
+        </div>
+        <div class="menu">
+          <a href="index.html">Home</a>
+          <a href="problem-solution.html">Problem &amp; Solution</a>
+          <a href="features.html">Features</a>
+          <a class="active" href="safety-benefits-contact.html">Safety</a>
+        </div>
+        <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="tag">Safety / Benefits / Contact</div>
+
+        <div class="safety-heading">Your Safety Is Our #1 Priority</div>
+
+        <p class="safety-subtext">
+Your safety comes first in every ride, every connection, and every journey on GoNest.
+        </p>
+
+        <h1 class="grad">
+          Elevating shared mobility to be more affordable, safer, and more efficient than ever before.
+        </h1>
+
+        <div class="members">
+          <h2>Our Team</h2>
+
+          <div class="member-list">
+            <div class="member">
+              <img class="member-image" alt="inet.jpg" src="inet.jpg">
+              <div>
+                <b>Chief Executive Officer (CEO)</b>
+                <span>รินธิดา สาระชีพ</span>
+              </div>
+            </div>
+
+            <div class="member">
+              <img class="member-image" alt="x.jpg" src="x.jpg">
+              <div>
+                <b>Chief Technology Officer (CTO)</b>
+                <span>ชยุต สมานุภาวิน</span>
+              </div>
+            </div>
+
+            <div class="member">
+              <img class="member-image" alt="dam.jpg" src="dam.jpg">
+              <div>
+                <b>Chief Marketing Officer (CMO)</b>
+                <span>รัญรติมา ด้วงนิ่ม</span>
+              </div>
+            </div>
+
+            <div class="member">
+              <img class="member-image" alt="ajan.jpg" src="ajan.jpg">
+              <div>
+                <b>Advisor</b>
+                <span>ผศ.ดร.สุรพงษ์ อุตมา</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-actions">
+          <a class="primary" href="index.html">กลับหน้าแรก</a>
+          <a class="light" href="features.html">ดูฟีเจอร์อีกครั้ง</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

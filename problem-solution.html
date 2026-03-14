@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gonest - Problem / Solution</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,#ffffff 0%,#eef8ff 58%,#fff9dc 100%);color:#0f172a}
+    .wrapper{max-width:1280px;margin:0 auto;padding:28px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0 24px;flex-wrap:wrap}.logo{display:inline-flex;align-items:center}.logo img{height:52px;width:auto;display:block}
+    .pill-nav{display:flex;gap:12px;flex-wrap:wrap}.pill-nav a{text-decoration:none;color:#475569;font-weight:700;padding:10px 14px;border-radius:999px}.pill-nav a.active,.pill-nav a:hover{background:white;border:1px solid #dbeafe;color:#0284c7}
+    .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:24px;align-items:start;min-height:calc(100vh - 80px)}
+    .left{padding-top:12px}.mini-tag{display:inline-flex;padding:10px 14px;border-radius:999px;background:#e0f2fe;color:#0284c7;font-weight:800;margin-bottom:18px}
+    h1{font-size:clamp(2.7rem,6vw,5.4rem);line-height:.95;letter-spacing:-.08em}.gold{color:#facc15}.sky{color:#38bdf8}
+    .actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}.actions a{text-decoration:none;border:none;border-radius:16px;padding:14px 20px;font-weight:800;transition:.25s ease}.primary{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:white}.light{background:white;border:1px solid #cbd5e1;color:#0f172a}.actions a:hover{transform:translateY(-2px)}
+    .right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start}
+    .float{background:rgba(255,255,255,.9);border-radius:28px;border:1px solid rgba(226,232,240,.9);box-shadow:0 25px 50px rgba(15,23,42,.08);backdrop-filter:blur(18px);padding:20px;min-height:220px}
+    .badge{display:inline-block;padding:8px 12px;border-radius:999px;font-weight:800;font-size:.8rem}.b-blue{background:#e0f2fe;color:#0284c7}.b-yellow{background:#fef3c7;color:#a16207}
+    .float h3{margin-top:12px;font-size:1.2rem}.float p{margin-top:8px;color:#64748b;line-height:1.7}
+    .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.flow-card{padding:16px;border-radius:20px;background:rgba(255,255,255,.78);border:1px solid rgba(148,163,184,.18)}.flow-card b{display:block;margin-bottom:6px}
+    @media(max-width:960px){
+      .hero,.flow,.right{grid-template-columns:1fr}
+      .pill-nav{width:100%}
+      h1{font-size:clamp(1.9rem,8vw,3rem)}
+      .wrapper{padding:16px}
+      .topbar{padding:6px 0 16px}
+      .logo img{height:40px}
+      .actions{gap:10px;flex-wrap:wrap}
+      .actions a{padding:12px 16px;font-size:.9rem;border-radius:14px}
+      .float{padding:16px;min-height:unset;border-radius:22px}
+      .float h3{font-size:1.05rem}
+    }
+    @media(max-width:480px){
+      h1{font-size:clamp(1.6rem,7vw,2.2rem)}
+      .wrapper{padding:12px}
+      .mini-tag{font-size:.82rem;padding:8px 12px}
+      .flow-card{padding:12px;font-size:.88rem}
+      .badge{font-size:.75rem}
+    }
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border-radius:10px;background:rgba(255,255,255,.7);border:1px solid #e2e8f0}
+    .hamburger span{display:block;width:22px;height:2px;background:#334155;border-radius:2px}
+    .mobile-menu{display:none;position:fixed;inset:0;background:rgba(255,255,255,.97);backdrop-filter:blur(24px);z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{text-decoration:none;font-size:1.4rem;font-weight:800;color:#0f172a;padding:12px 28px;border-radius:999px;border:1px solid #e2e8f0}
+    .mobile-menu a.active,.mobile-menu a:hover{background:#e0f2fe;border-color:#dbeafe;color:#0284c7}
+    .mobile-menu .close-btn{position:absolute;top:22px;right:22px;font-size:1.6rem;cursor:pointer;background:none;border:none;color:#64748b}
+    @media(max-width:960px){.pill-nav{display:none}.hamburger{display:flex}}
+  </style>
+</head>
+<body>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+    <a href="index.html">Home</a>
+    <a class="active" href="problem-solution.html">Problem &amp; Solution</a>
+    <a href="features.html">Features</a>
+    <a href="safety-benefits-contact.html">Contact</a>
+  </div>
+  <div class="wrapper">
+    <div class="topbar">
+      <div class="logo"><img src="logo.png" alt="Gonest logo"></div>
+      <div class="pill-nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="problem-solution.html">Problem &amp; Solution</a>
+        <a href="features.html">Features</a>
+        <a href="safety-benefits-contact.html">contact</a>
+      </div>
+      <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="left">
+        <div class="mini-tag">Problem &amp; Solution</div>
+        <h1>Turn <span class="sky">repetitive commutes</span><br>into <span class="gold">shared travel opportunities</span></h1>
+        <div class="actions">
+          <a class="primary" href="features.html">ดูวิธีทำงานของระบบ</a>
+          <a class="light" href="index.html">กลับหน้าแรก</a>
+        </div>
+        <div class="flow">
+          <div class="flow-card"><b>1. Driver โพสต์เส้นทาง</b><span>กำหนดจุดเริ่ม จุดหมาย เวลา และที่นั่งว่าง</span></div>
+          <div class="flow-card"><b>2. User ค้นหาเส้นทาง</b><span>เลือกเส้นทางที่ใกล้เคียงและตรวจสอบรายละเอียด</span></div>
+          <div class="flow-card"><b>3. จับคู่และเดินทาง</b><span>ติดต่อ ยืนยัน และชำระเงินผ่านแอป</span></div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="float">
+          <span class="badge b-yellow">Problem</span>
+          <h3>ค่าเดินทางสูงขึ้น</h3>
+          <p>ผู้โดยสารบางคนต้องเดินทางเส้นทางเดิมทุกวัน แต่ยังไม่มีตัวเลือกที่ยืดหยุ่นและประหยัดพอ.</p>
+        </div>
+        <div class="float">
+          <span class="badge b-blue">Problem</span>
+          <h3>ที่นั่งรถว่าง</h3>
+          <p>คนขับเดินทางคนเดียว ทั้งที่ยังมีที่ว่างในรถและสามารถแชร์ค่าใช้จ่ายได้.</p>
+        </div>
+        <div class="float">
+          <span class="badge b-blue">Solution</span>
+          <h3>จับคู่เส้นทางอัจฉริยะ</h3>
+          <p>ระบบช่วยค้นหาและคัดกรองผู้ใช้ที่มีเส้นทางใกล้เคียง ลดเวลาหาคู่เดินทาง.</p>
+        </div>
+        <div class="float">
+          <span class="badge b-yellow">Solution</span>
+          <h3>ติดต่อและชำระเงินในระบบ</h3>
+          <p>ทุกอย่างอยู่ในแอปเดียว ชัดเจน ตรวจสอบได้ และใช้งานง่ายสำหรับคนรุ่นใหม่.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
